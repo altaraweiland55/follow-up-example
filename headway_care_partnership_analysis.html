@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Headway — Care Partnership Market Analysis</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Fraunces:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --g-dark: #1a3d2e; --g-mid: #2d6a4f; --g-bright: #40916c;
+  --g-light: #74c69d; --g-pale: #b7e4c7; --g-ghost: #e9f5ee;
+  --amber: #e9a94b; --amber-ghost: #fef3e0; --amber-dark: #8a5a1a;
+  --coral: #e05c4b; --coral-ghost: #fdecea; --coral-dark: #8a2d1e;
+  --blue: #2563eb; --blue-ghost: #eff6ff; --blue-dark: #1e40af;
+  --purple: #7c3aed; --purple-ghost: #f5f3ff; --purple-dark: #4c1d95;
+  --warm: #f7f4ef; --cream: #fdfbf8;
+  --ink: #1c1c1a; --ink-m: #5a5750; --ink-f: #9a958e;
+  --surface: #fff; --border: rgba(0,0,0,0.08);
+}
+body { font-family: 'Inter', sans-serif; background: var(--warm); color: var(--ink); }
+
+/* HEADER */
+header { background: var(--g-dark); color: white; padding: 18px 40px; display: flex; align-items: center; justify-content: space-between; }
+.logo { font-family: 'Fraunces', serif; font-size: 20px; color: white; display: flex; align-items: center; gap: 10px; }
+.logo-icon { width: 30px; height: 30px; background: var(--g-bright); border-radius: 7px; display: flex; align-items: center; justify-content: center; }
+.logo-icon svg { width: 16px; height: 16px; }
+.header-right { text-align: right; }
+.header-title { font-size: 13px; color: rgba(255,255,255,0.5); letter-spacing: 0.05em; text-transform: uppercase; }
+.header-sub { font-size: 11px; color: rgba(255,255,255,0.3); margin-top: 2px; font-style: italic; }
+
+/* NAV TABS */
+.nav-tabs { background: var(--cream); border-bottom: 1px solid var(--border); padding: 0 40px; display: flex; gap: 0; }
+.tab { padding: 14px 20px; font-size: 12px; font-weight: 500; color: var(--ink-f); cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.15s; white-space: nowrap; }
+.tab:hover { color: var(--ink-m); }
+.tab.active { color: var(--g-dark); border-bottom-color: var(--g-bright); }
+
+/* PANELS */
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* MAP PANEL */
+.map-layout { display: grid; grid-template-columns: 1fr 310px; min-height: calc(100vh - 108px); }
+.map-main { padding: 24px 36px; }
+.panel-eye { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--g-bright); margin-bottom: 4px; font-weight: 500; }
+.panel-h { font-family: 'Fraunces', serif; font-size: 22px; color: var(--ink); margin-bottom: 3px; }
+.panel-sub { font-size: 12px; color: var(--ink-m); margin-bottom: 16px; line-height: 1.6; }
+.toggle-row { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+.tb { font-size: 11px; font-weight: 500; padding: 5px 13px; border-radius: 20px; border: 1px solid var(--border); cursor: pointer; background: var(--surface); color: var(--ink-m); transition: all 0.15s; }
+.tb.a-both { background: var(--g-ghost); color: var(--g-dark); border-color: var(--g-light); }
+.tb.a-hs { background: var(--g-dark); color: white; border-color: var(--g-dark); }
+.tb.a-payer { background: var(--amber-ghost); color: var(--amber-dark); border-color: var(--amber); }
+.legend { display: flex; flex-wrap: wrap; gap: 7px 16px; margin-top: 12px; }
+.li { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--ink-m); }
+.ld { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+
+/* SIDEBAR */
+.map-sidebar { background: var(--cream); border-left: 1px solid var(--border); padding: 20px 18px; overflow-y: auto; }
+.sl { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-f); margin-bottom: 9px; padding-bottom: 7px; border-bottom: 0.5px solid var(--border); font-weight: 600; }
+.ss { margin-bottom: 20px; }
+.ph { color: var(--ink-f); font-size: 13px; font-style: italic; }
+.s-name { font-family: 'Fraunces', serif; font-size: 19px; color: var(--ink); display: none; margin-bottom: 4px; }
+.s-badge { display: none; font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: 20px; margin-bottom: 10px; width: fit-content; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 10px; }
+.mc { background: var(--surface); border-radius: 7px; padding: 9px 10px; border: 0.5px solid var(--border); }
+.mc-l { font-size: 10px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink-f); margin-bottom: 2px; font-weight: 500; }
+.mc-v { font-size: 12px; font-weight: 600; color: var(--ink); }
+.bt { height: 3px; background: #ede9e3; border-radius: 2px; margin-top: 4px; }
+.bf { height: 100%; border-radius: 2px; transition: width 0.4s; }
+.note { background: var(--amber-ghost); border-left: 3px solid var(--amber); border-radius: 7px; padding: 8px 11px; font-size: 11px; color: var(--amber-dark); line-height: 1.5; margin-top: 8px; display: none; }
+.ri { padding: 6px 0; border-bottom: 0.5px solid var(--border); font-size: 12px; color: var(--ink); display: flex; align-items: center; gap: 7px; }
+.ri:last-child { border-bottom: none; }
+.rdg { width: 5px; height: 5px; border-radius: 50%; background: var(--g-bright); flex-shrink: 0; }
+.rda { width: 5px; height: 5px; border-radius: 50%; background: var(--amber); flex-shrink: 0; }
+.stats-g { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.sc { background: var(--surface); border-radius: 8px; padding: 9px 11px; border: 0.5px solid var(--border); }
+.sc-l { font-size: 10px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink-f); margin-bottom: 2px; font-weight: 500; }
+.sc-v { font-family: 'Fraunces', serif; font-size: 17px; color: var(--g-dark); }
+.pb { border-radius: 8px; padding: 11px 13px; font-size: 12px; line-height: 1.65; }
+.pb strong { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; font-weight: 600; }
+.seq { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 6px; font-size: 12px; color: var(--ink-m); line-height: 1.5; }
+.sd { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; margin-top: 3px; }
+#tt { position: fixed; display: none; background: var(--g-dark); color: white; border-radius: 7px; padding: 7px 12px; font-size: 12px; pointer-events: none; z-index: 100; line-height: 1.5; }
+#tt .tn { font-weight: 600; font-size: 13px; margin-bottom: 1px; }
+#tt .tt2 { color: rgba(255,255,255,0.5); font-size: 11px; }
+
+/* STRATEGY PANELS */
+.content-wrap { max-width: 1100px; margin: 0 auto; padding: 32px 40px; }
+.section-h { font-family: 'Fraunces', serif; font-size: 26px; color: var(--ink); margin-bottom: 6px; }
+.section-sub { font-size: 14px; color: var(--ink-m); margin-bottom: 28px; line-height: 1.6; }
+.cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 28px; }
+.cards-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 28px; }
+.card { background: var(--surface); border-radius: 12px; padding: 20px 22px; border: 0.5px solid var(--border); }
+.card-icon { width: 36px; height: 36px; border-radius: 9px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; font-size: 18px; }
+.card-h { font-family: 'Fraunces', serif; font-size: 16px; color: var(--ink); margin-bottom: 6px; }
+.card-body { font-size: 13px; color: var(--ink-m); line-height: 1.7; }
+.tag { display: inline-block; font-size: 10px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; padding: 3px 9px; border-radius: 20px; margin-bottom: 10px; }
+.tag-green { background: var(--g-ghost); color: var(--g-dark); }
+.tag-amber { background: var(--amber-ghost); color: var(--amber-dark); }
+.tag-blue { background: var(--blue-ghost); color: var(--blue-dark); }
+.tag-purple { background: var(--purple-ghost); color: var(--purple-dark); }
+.tag-coral { background: var(--coral-ghost); color: var(--coral-dark); }
+.divider { height: 0.5px; background: var(--border); margin: 28px 0; }
+.pitch-section { background: var(--g-dark); border-radius: 12px; padding: 24px 28px; color: white; margin-bottom: 28px; }
+.pitch-section h3 { font-family: 'Fraunces', serif; font-size: 18px; color: white; margin-bottom: 6px; }
+.pitch-section p { font-size: 13px; color: rgba(255,255,255,0.7); line-height: 1.7; }
+.pitch-section .quote { font-size: 14px; color: rgba(255,255,255,0.9); font-style: italic; line-height: 1.7; border-left: 3px solid var(--g-light); padding-left: 16px; margin-top: 14px; }
+.buyer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 24px; }
+.buyer-card { background: var(--surface); border-radius: 10px; padding: 16px; border: 0.5px solid var(--border); }
+.buyer-title { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 8px; }
+.buyer-ask { font-size: 12px; color: var(--ink-m); line-height: 1.6; margin-bottom: 8px; }
+.buyer-pitch { font-size: 12px; font-weight: 500; color: var(--ink); line-height: 1.5; }
+.funnel { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 24px; }
+.funnel-step { background: var(--surface); border-radius: 10px; padding: 14px 12px; border: 0.5px solid var(--border); text-align: center; position: relative; }
+.funnel-step::after { content: '→'; position: absolute; right: -14px; top: 50%; transform: translateY(-50%); font-size: 16px; color: var(--ink-f); }
+.funnel-step:last-child::after { display: none; }
+.f-num { font-family: 'Fraunces', serif; font-size: 22px; color: var(--g-bright); margin-bottom: 4px; }
+.f-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink); margin-bottom: 4px; }
+.f-desc { font-size: 11px; color: var(--ink-f); line-height: 1.5; }
+.metric-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 24px; }
+.metric { text-align: center; background: var(--surface); border-radius: 10px; padding: 16px; border: 0.5px solid var(--border); }
+.metric-val { font-family: 'Fraunces', serif; font-size: 26px; color: var(--g-dark); }
+.metric-label { font-size: 11px; color: var(--ink-f); margin-top: 3px; }
+.growth-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 24px; }
+.growth-card { background: var(--surface); border-radius: 10px; padding: 16px 18px; border: 0.5px solid var(--border); border-left: 4px solid; }
+.g-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+.g-body { font-size: 12px; color: var(--ink-m); line-height: 1.6; }
+.xf-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.xf-card { background: var(--surface); border-radius: 10px; padding: 16px 18px; border: 0.5px solid var(--border); }
+.xf-dept { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
+.xf-what { font-size: 12px; color: var(--ink); font-weight: 500; margin-bottom: 4px; }
+.xf-body { font-size: 12px; color: var(--ink-m); line-height: 1.6; }
+footer { text-align: center; font-size: 11px; color: var(--ink-f); padding: 12px; border-top: 0.5px solid var(--border); background: var(--cream); }
+@media (max-width: 900px) {
+  .map-layout, .cards-3, .buyer-grid, .funnel, .metric-row, .growth-grid, .xf-grid { grid-template-columns: 1fr; }
+  .cards-2 { grid-template-columns: 1fr; }
+  .map-sidebar { border-left: none; border-top: 1px solid var(--border); }
+  header, .map-main, .content-wrap { padding: 16px 20px; }
+  .nav-tabs { padding: 0 20px; overflow-x: auto; }
+  .funnel-step::after { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 20 20" fill="none">
+        <path d="M4 10h12M10 4v12" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    Headway
+  </div>
+  <div class="header-right">
+    <div class="header-title">Care Partnership Market Analysis</div>
+    <div class="header-sub">Health systems · Medical clinics · Payer expansion · April 2026</div>
+  </div>
+</header>
+
+<div class="nav-tabs">
+  <div class="tab active" onclick="showTab('map')">Market Map</div>
+  <div class="tab" onclick="showTab('pitch')">New Partner Approach</div>
+  <div class="tab" onclick="showTab('deepen')">Deepening Partnerships</div>
+  <div class="tab" onclick="showTab('growth')">Growth Opportunities</div>
+  <div class="tab" onclick="showTab('xfunc')">Cross-Functional Value</div>
+</div>
+
+<!-- MAP PANEL -->
+<div class="panel active" id="panel-map">
+  <div class="map-layout">
+    <div class="map-main">
+      <div class="panel-eye">Headway Care Partnerships · US Market Overview</div>
+      <div class="panel-h" id="map-h">Health System Partnerships + Payer Network Coverage</div>
+      <div class="panel-sub">Hover any state for target health systems, payer coverage status, and BD notes. Toggle between views to focus your prospecting strategy.</div>
+      <div class="toggle-row">
+        <button class="tb a-both" id="btn-both" onclick="setMode('both')">Both layers</button>
+        <button class="tb" id="btn-hs" onclick="setMode('hs')">Health system priority</button>
+        <button class="tb" id="btn-payer" onclick="setMode('payer')">Payer expansion</button>
+      </div>
+      <div id="map-wrap"></div>
+      <div id="tt"><div class="tn" id="tt-n"></div><div class="tt2" id="tt-t"></div></div>
+      <div class="legend" id="leg-both">
+        <div class="li"><div class="ld" style="background:#1a3d2e"></div>Tier 1 — Top priority health systems + strong payer</div>
+        <div class="li"><div class="ld" style="background:#40916c"></div>Tier 2 — Strong referral opportunity</div>
+        <div class="li"><div class="ld" style="background:#95b5a3"></div>Tier 3 — Emerging / high need</div>
+        <div class="li"><div class="ld" style="background:#e9a94b"></div>Payer gap — priority contract</div>
+        <div class="li"><div class="ld" style="background:#d4cfc8"></div>Lower near-term priority</div>
+      </div>
+      <div class="legend" id="leg-hs" style="display:none">
+        <div class="li"><div class="ld" style="background:#1a3d2e"></div>Tier 1 — Large integrated systems, EHR-ready</div>
+        <div class="li"><div class="ld" style="background:#40916c"></div>Tier 2 — Strong referral opportunity</div>
+        <div class="li"><div class="ld" style="background:#95b5a3"></div>Tier 3 — Emerging / rural</div>
+        <div class="li"><div class="ld" style="background:#d4cfc8"></div>Lower near-term priority</div>
+      </div>
+      <div class="legend" id="leg-payer" style="display:none">
+        <div class="li"><div class="ld" style="background:#1a3d2e"></div>Full coverage — commercial + MA + Medicaid</div>
+        <div class="li"><div class="ld" style="background:#40916c"></div>Commercial + MA, Medicaid gap</div>
+        <div class="li"><div class="ld" style="background:#95b5a3"></div>Commercial only / early MA</div>
+        <div class="li"><div class="ld" style="background:#e9a94b"></div>Payer gap — contract expansion needed</div>
+        <div class="li"><div class="ld" style="background:#d4cfc8"></div>Thin / developing</div>
+      </div>
+    </div>
+    <div class="map-sidebar">
+      <div class="ss">
+        <div class="sl">State detail</div>
+        <div class="ph" id="s-ph">Hover a state to explore</div>
+        <div class="s-name" id="s-name"></div>
+        <div class="s-badge" id="s-badge"></div>
+        <div class="two-col" id="s-scores" style="display:none">
+          <div class="mc"><div class="mc-l">HS opportunity</div><div class="mc-v" id="hs-n"></div><div class="bt"><div class="bf" id="hs-b" style="background:#40916c"></div></div></div>
+          <div class="mc"><div class="mc-l">Payer coverage</div><div class="mc-v" id="py-n"></div><div class="bt"><div class="bf" id="py-b" style="background:#e9a94b"></div></div></div>
+        </div>
+        <div class="note" id="s-note"></div>
+        <div id="s-sys"></div>
+        <div id="s-pay"></div>
+      </div>
+      <div class="ss">
+        <div class="sl">Platform snapshot</div>
+        <div class="stats-g">
+          <div class="sc"><div class="sc-l">Providers</div><div class="sc-v">65K+</div></div>
+          <div class="sc"><div class="sc-l">Health plans</div><div class="sc-v">100+</div></div>
+          <div class="sc"><div class="sc-l">Appts/month</div><div class="sc-v">600K+</div></div>
+          <div class="sc"><div class="sc-l">Patients served</div><div class="sc-v">1M+</div></div>
+        </div>
+      </div>
+      <div class="ss">
+        <div class="sl">Health system pitch</div>
+        <div class="pb" style="background:var(--g-ghost);border-left:3px solid var(--g-bright);color:var(--g-dark);">
+          <strong style="color:var(--g-bright);">The referral close loop</strong>
+          66% of PCPs can't secure outpatient BH for patients. Headway closes the loop — EHR referral in under 2 min, patient matched within 24 hrs, closed-loop status updates back to the PCP. Zero new headcount.
+        </div>
+      </div>
+      <div class="ss">
+        <div class="sl">Priority sequence</div>
+        <div class="seq"><div class="sd" style="background:#1a3d2e"></div><div><strong>Now:</strong> NY, CA, TX, IL, FL</div></div>
+        <div class="seq"><div class="sd" style="background:#40916c"></div><div><strong>Q2:</strong> PA, MA, WA, OH, NC, NJ</div></div>
+        <div class="seq"><div class="sd" style="background:#e9a94b"></div><div><strong>Payer:</strong> CO, TN, SC — new Medicaid</div></div>
+        <div class="seq"><div class="sd" style="background:#95b5a3"></div><div><strong>Build:</strong> WV, MS, NM — rural high need</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PITCH PANEL -->
+<div class="panel" id="panel-pitch">
+  <div class="content-wrap">
+    <div class="section-h">Approaching New Care Partners</div>
+    <div class="section-sub">Three distinct partner types, each with a different buyer, a different economic argument, and a different entry motion. All anchored in the partner's problem first — not Headway's product.</div>
+
+    <div class="pitch-section">
+      <h3>The core pitch framework</h3>
+      <p>Every pitch starts the same way — lead with their pain, quantify it, then position Headway as the solution. The product comes last.</p>
+      <div class="quote">"66% of your PCPs can't close a behavioral health referral. That's patient leakage, network adequacy risk, and HEDIS performance pressure — all from the same gap. Headway closes that gap: EHR referral in under two minutes, patient matched to an in-network therapist within 24 hours, and you get a closed-loop status update so you know what happened to your patient. No new headcount. No infrastructure. Already covered by your patients' insurance."</div>
+    </div>
+
+    <div class="buyer-grid">
+      <div class="buyer-card">
+        <div class="buyer-title" style="color:var(--g-dark);">CMO / Chief Medical Officer</div>
+        <div class="buyer-ask">Cares about: clinical outcomes, patient safety, reducing psychiatric ER visits, integrated care quality</div>
+        <div class="buyer-pitch">Lead with: 71% patient improvement in 30 days. 4.9-day avg time to first appointment. Closed-loop updates keep their clinical team informed. 10-15% reduction in ER behavioral health visits.</div>
+      </div>
+      <div class="buyer-card">
+        <div class="buyer-title" style="color:var(--amber-dark);">CFO / Finance</div>
+        <div class="buyer-ask">Cares about: patient leakage, network adequacy liability, total cost of care, no new budget lines</div>
+        <div class="buyer-pitch">Lead with: Zero cost to the health system. Reduces out-of-network behavioral health spend. Every unfulfilled referral is a patient (and downstream revenue) lost to a competitor. Headway keeps them in your ecosystem.</div>
+      </div>
+      <div class="buyer-card">
+        <div class="buyer-title" style="color:var(--blue-dark);">VP Operations / Practice Ops</div>
+        <div class="buyer-ask">Cares about: workflow disruption, EHR compatibility, staff time, implementation lift</div>
+        <div class="buyer-pitch">Lead with: Two-minute EHR referral workflow. No new systems. No staff retraining. Headway handles credentialing, matching, scheduling, and billing entirely. Launch timeline measured in weeks, not months.</div>
+      </div>
+      <div class="buyer-card">
+        <div class="buyer-title" style="color:var(--purple-dark);">Dept Chief / Clinical Lead</div>
+        <div class="buyer-ask">Cares about: getting their patients seen, provider burnout from BH management, specialty match quality</div>
+        <div class="buyer-pitch">Lead with: 73% of Headway providers specialize in high-need areas (SUD, PTSD, child/adolescent). Providers refer in 2 minutes and get updates. Patients attend their first session in 4.9 days on average.</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div style="font-family:'Fraunces',serif;font-size:18px;margin-bottom:16px;">Partner type breakdown</div>
+    <div class="cards-3">
+      <div class="card">
+        <div class="tag tag-green">Health Systems</div>
+        <div class="card-h">Large integrated networks</div>
+        <div class="card-body">NYU Langone, Penn Medicine, UPMC, Novant. Long sales cycles (6-18 months), multi-stakeholder. Entry point is usually CMO or VP Population Health. Win condition: EHR integration + preferred network status. HCSC (Headway investor) is a proof point for how deep this partnership can go.</div>
+      </div>
+      <div class="card">
+        <div class="tag tag-amber">Medical Clinics</div>
+        <div class="card-h">Independent + multi-site groups</div>
+        <div class="card-body">VillageMD, One Medical (Amazon), ChenMed, Oak Street Health, large independent PCG practices. Faster decision cycles, more commercial mindset. Buyer is often Medical Director or COO. High referral volume potential per org. Zocdoc already partners with Headway — similar channel logic.</div>
+      </div>
+      <div class="card">
+        <div class="tag tag-blue">Strategic Partners</div>
+        <div class="card-h">Non-traditional referral channels</div>
+        <div class="card-body">FQHCs, ACOs, employee assistance programs, school-based health programs, telehealth platforms (Teladoc, Amazon Clinic). Each brings a different buyer, different contract structure, and different patient population. Represent the long tail of referral volume Headway hasn't tapped yet.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DEEPEN PANEL -->
+<div class="panel" id="panel-deepen">
+  <div class="content-wrap">
+    <div class="section-h">Deepening Care Partner Relationships</div>
+    <div class="section-sub">The expansion motion — turning a referral agreement into a strategic partnership. Getting from signed to launched to embedded to strategic is a distinct skill set from the initial sale, and where the real long-term value is created.</div>
+
+    <div style="font-family:'Fraunces',serif;font-size:18px;margin-bottom:16px;">The partnership depth ladder</div>
+    <div class="funnel">
+      <div class="funnel-step">
+        <div class="f-num">1</div>
+        <div class="f-label">EHR referral live</div>
+        <div class="f-desc">Physicians making first referrals. Workflow works. Tracking initial volume.</div>
+      </div>
+      <div class="funnel-step">
+        <div class="f-num">2</div>
+        <div class="f-label">Specialty expansion</div>
+        <div class="f-desc">Move from PCP into OB/GYN, pediatrics, ED, oncology within same system.</div>
+      </div>
+      <div class="funnel-step">
+        <div class="f-num">3</div>
+        <div class="f-label">Preferred network</div>
+        <div class="f-desc">Headway becomes the default BH referral for the entire org, not just aware physicians.</div>
+      </div>
+      <div class="funnel-step">
+        <div class="f-num">4</div>
+        <div class="f-label">Outcomes reporting</div>
+        <div class="f-desc">Quarterly reviews with leadership showing referral volume, patient outcomes, and HEDIS impact.</div>
+      </div>
+      <div class="funnel-step">
+        <div class="f-num">5</div>
+        <div class="f-label">Value-based contract</div>
+        <div class="f-desc">Shared savings or outcomes-based arrangement. Headway manages BH mile for attributed population.</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div style="font-family:'Fraunces',serif;font-size:18px;margin-bottom:16px;">Relationship-building tactics</div>
+    <div class="cards-2">
+      <div class="card">
+        <div class="tag tag-green">Identify internal champions</div>
+        <div class="card-h">The two or three people who carry it</div>
+        <div class="card-body">Every health system partnership lives or dies on a small number of internal advocates. Your job is to identify them early — usually the Behavioral Health Population Manager, a forward-thinking department chief, or an ops person who's frustrated by the current referral failure rate — invest in that relationship, make them look good with their leadership, and build a champion who sells Headway internally when you're not in the room.<br><br>Headway's Mount Sinai partnership (with Dr. Anitha Iyer as Director of Behavioral Health Population Management) is the model — find that person in every system.</div>
+      </div>
+      <div class="card">
+        <div class="tag tag-amber">Quarterly business reviews</div>
+        <div class="card-h">Data as a relationship tool</div>
+        <div class="card-body">Regular executive reviews that show referral volume trend, patient outcome data (symptom improvement %, session retention), time-to-first-appointment performance, and closed-loop communication rate serve two purposes simultaneously: they demonstrate Headway's value in the language health system leaders care about, and they create the natural opening for the next expansion conversation.<br><br>You're not asking for more business — you're showing results and letting the next opportunity surface organically. The CFO seeing a 5% reduction in inpatient BH admissions (like HCSC Texas saw) is the best sales pitch for the next specialty expansion.</div>
+      </div>
+      <div class="card">
+        <div class="tag tag-blue">Specialty-specific expansion playbook</div>
+        <div class="card-h">Depth before breadth within a system</div>
+        <div class="card-body">Once anchored in primary care, the next move isn't a new health system — it's a new specialty within the current partner. Each specialty has a distinct buyer (OB chief vs. peds chair vs. ED medical director), a distinct patient population, and a distinct clinical argument for why behavioral health referral improves outcomes.<br><br><strong>OB/GYN:</strong> Perinatal depression affects 1 in 5 pregnant women — largely untreated<br><strong>Pediatrics:</strong> Adolescent BH crises up 18% YoY; Headway has child/adolescent specialists<br><strong>ED:</strong> Post-discharge BH follow-up within 7 days is now a regulatory requirement<br><strong>Oncology:</strong> 40% of cancer patients have comorbid depression or anxiety</div>
+      </div>
+      <div class="card">
+        <div class="tag tag-purple">Employer health system dual motion</div>
+        <div class="card-h">Every health system is also an employer</div>
+        <div class="card-body">A health system with 30,000 employees has a separate benefits buyer — VP of Human Resources or Chief People Officer — who is actively looking for behavioral health solutions for their workforce. This is a natural second revenue motion inside every existing health system relationship that most BD reps miss because it requires crossing to a different buyer persona.<br><br>The pitch is direct: "You already trust Headway with your patients' behavioral health. Let us do the same for your employees." Same product, different buyer, incremental revenue from an existing relationship.</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div style="font-family:'Fraunces',serif;font-size:18px;margin-bottom:16px;">Key relationship metrics to track</div>
+    <div class="metric-row">
+      <div class="metric"><div class="metric-val">≥80%</div><div class="metric-label">Referral-to-kept-appt rate target</div></div>
+      <div class="metric"><div class="metric-val">&lt;5 days</div><div class="metric-label">Time to first appointment (avg 4.9)</div></div>
+      <div class="metric"><div class="metric-val">86%</div><div class="metric-label">Patients attending 3+ sessions (Headway avg)</div></div>
+      <div class="metric"><div class="metric-val">100%</div><div class="metric-label">Closed-loop status updates to referring provider</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- GROWTH PANEL -->
+<div class="panel" id="panel-growth">
+  <div class="content-wrap">
+    <div class="section-h">Care Partnership Growth Opportunities</div>
+    <div class="section-sub">Where Headway is currently active vs. where the highest-value white space is — across partner types, geographies, and clinical settings.</div>
+
+    <div style="font-family:'Fraunces',serif;font-size:18px;margin-bottom:6px;">Currently active</div>
+    <p style="font-size:13px;color:var(--ink-m);margin-bottom:16px;line-height:1.6;">Partnerships with medical organizations representing 15,000+ clinicians across primary care, pediatrics, OB/GYN, and emergency medicine. NYU Langone, Mount Sinai as named early adopters. Zocdoc as strategic referral partner for patient-sourced volume.</p>
+
+    <div class="divider"></div>
+    <div style="font-family:'Fraunces',serif;font-size:18px;margin-bottom:16px;">High-priority growth areas</div>
+    <div class="growth-grid">
+      <div class="growth-card" style="border-left-color:var(--g-bright)">
+        <div class="tag tag-green">Geographic expansion</div>
+        <div class="g-title">Southeast + Midwest — open territory</div>
+        <div class="g-body">Current partner base skews coastal. Tennessee, Colorado, South Carolina just opened Medicaid CoCM coverage (2024-25) — first-mover window. Ballad Health (TN), MUSC (SC), UCHealth (CO) are natural first targets in these markets.</div>
+      </div>
+      <div class="growth-card" style="border-left-color:var(--g-bright)">
+        <div class="tag tag-green">Depth within existing partners</div>
+        <div class="g-title">From 10K to 100K referrals without new partners</div>
+        <div class="g-body">Getting from 10,000 referrals to 100,000 doesn't require 10x more partners — it requires 10x more utilization within current partners. Systematic department-by-department activation within existing health systems is the highest-leverage near-term motion.</div>
+      </div>
+      <div class="growth-card" style="border-left-color:var(--amber)">
+        <div class="tag tag-amber">Chronic disease clinics</div>
+        <div class="g-title">Diabetes, cardiology, oncology, chronic pain</div>
+        <div class="g-body">Patients with comorbid physical and BH conditions cost 3-6x more. These specialties are actively motivated to reduce total cost of care. The clinical evidence for BH referral in these populations is unambiguous — and almost no one is pitching this channel for Headway yet.</div>
+      </div>
+      <div class="growth-card" style="border-left-color:var(--amber)">
+        <div class="tag tag-amber">Post-discharge follow-up</div>
+        <div class="g-title">The 7-day window is now a mandate</div>
+        <div class="g-body">New NY regulations (July 2025) require BH follow-up within 7 days of hospital discharge. Headway's 4.9-day average makes this achievable. Partnering with hospital discharge teams to provide warm handoffs is a highly specific, high-value BD motion that directly solves a regulatory compliance problem.</div>
+      </div>
+      <div class="growth-card" style="border-left-color:var(--blue)">
+        <div class="tag tag-blue">FQHCs + community health centers</div>
+        <div class="g-title">30M patients, mission alignment, Medicaid-heavy</div>
+        <div class="g-body">Federally Qualified Health Centers serve the exact population Headway is expanding into (Medicaid, Medicare). Mission alignment is perfect. As Headway builds Medicaid coverage, FQHCs become a natural partnership channel — different buyer (Medical Director, CEO) but massive referral volume potential.</div>
+      </div>
+      <div class="growth-card" style="border-left-color:var(--blue)">
+        <div class="tag tag-blue">Large independent physician groups</div>
+        <div class="g-title">VillageMD, Optum Care, ChenMed, Oak Street</div>
+        <div class="g-body">National multi-site groups like VillageMD, Optum Care, and ChenMed operate faster and more commercially than large health systems, and represent thousands of referral-generating PCPs in a single deal. Faster sales cycle, comparable volume upside — and Zocdoc's existing partnership with Headway proves this channel works.</div>
+      </div>
+      <div class="growth-card" style="border-left-color:var(--purple)">
+        <div class="tag tag-purple">Provider network as a growth engine</div>
+        <div class="g-title">Supply density enables partnership sales</div>
+        <div class="g-body">Over half of Headway's new providers come from referrals. A denser, more specialized provider network in a market makes the health system partnership pitch more credible — you can promise 48-hour access because you have the supply to back it up. BD and provider growth must move together geographically.</div>
+      </div>
+      <div class="growth-card" style="border-left-color:var(--purple)">
+        <div class="tag tag-purple">Employer benefits channel</div>
+        <div class="g-title">31% of large employers adding BH supplemental networks</div>
+        <div class="g-body">A distinct BD motion from health systems — buyers are HR/benefits leaders, not CMOs. But Headway's payer infrastructure and provider network are already in place. Large employer groups represent significant session volume and create a direct-to-employer revenue line that diversifies away from health system dependency.</div>
+      </div>
+      <div class="growth-card" style="border-left-color:var(--coral)">
+        <div class="tag tag-coral">Value-based care arrangements</div>
+        <div class="g-title">ACOs, Medicare Shared Savings, population health</div>
+        <div class="g-body">Headway is working with the National Quality Forum to develop proprietary BH outcome measures. This opens value-based contracting with health systems and payers who need to demonstrate BH outcomes in their population health programs. The revenue model shifts from per-referral to shared savings — higher value, stickier relationships.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CROSS-FUNCTIONAL PANEL -->
+<div class="panel" id="panel-xfunc">
+  <div class="content-wrap">
+    <div class="section-h">Cross-Functional Value in Care Partnerships</div>
+    <div class="section-sub">The most durable BD partnerships are built when the person managing them also feeds structured signal back to product, strategy, and operations. The health system relationship is a real-time feedback loop — and that loop makes the whole platform better.</div>
+
+    <div class="pitch-section">
+      <h3>BD as market intelligence</h3>
+      <p>Every conversation with a health system CMO, a PCP department chief, or an ops leader is a data point that strategy and product teams can't get any other way. The BD person who formalizes that feedback loop adds value far beyond their individual book of business.</p>
+      <div class="quote">"When a health system's physicians tell me the referral workflow breaks at a specific EHR integration point, that becomes a product ticket. When three CMOs in different markets raise the same objection, that becomes a positioning shift. Cross-functional relationships give you credibility in the next sales conversation that a standard BD person doesn't have — because you can say 'I've already flagged that and here's where it sits on the roadmap.'"</div>
+    </div>
+
+    <div class="xf-grid">
+      <div class="xf-card">
+        <div class="xf-dept" style="color:var(--g-dark);">Strategy</div>
+        <div class="xf-what">Market intelligence → priority decisions</div>
+        <div class="xf-body">The BD person is closest to the buyer. Which partner types are converting fastest? Which geographies have the most receptive CMOs? Which specialty expansions are health systems asking for unprompted? That signal helps Strategy decide where to double down and where to pause — making BD a primary input to strategic planning, not just an output of it.</div>
+      </div>
+      <div class="xf-card">
+        <div class="xf-dept" style="color:var(--amber-dark);">Product</div>
+        <div class="xf-what">Friction points → feature priorities</div>
+        <div class="xf-body">Health system partnerships that stall at implementation usually stall because of a specific product gap — an EHR that doesn't integrate smoothly, a matching algorithm that isn't surfacing the right specialist type, documentation requirements that are too burdensome for physicians. Surfacing these as structured product requests — not just complaints — turns BD experience into product leverage that benefits every future partnership.</div>
+      </div>
+      <div class="xf-card">
+        <div class="xf-dept" style="color:var(--blue-dark);">Operations</div>
+        <div class="xf-what">Launch planning → partnership success</div>
+        <div class="xf-body">Partnerships that fail usually fail at launch, not at the pitch. Working closely with Operations before a deal closes to map the launch plan, identify integration risks, and set realistic timelines means partners launch successfully and stay. The BD person who bridges signing and launch is the one whose partners become long-term revenue — and referrals for the next deal.</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div style="font-family:'Fraunces',serif;font-size:18px;margin-bottom:16px;">What makes this model work</div>
+    <div class="cards-2">
+      <div class="card">
+        <div class="tag tag-green">Clinical credibility in cross-functional conversations</div>
+        <div class="card-h">Understanding what health systems actually need</div>
+        <div class="card-body">The most valuable insight a BD person brings back to product isn't "the customer asked for X." It's "the customer asked for X because of Y underlying constraint — and if we solve for Y, we unlock three other partnership conversations at the same time." That level of analysis requires understanding the clinical and operational reality of how health systems work, not just what they say in a sales conversation.</div>
+      </div>
+      <div class="card">
+        <div class="tag tag-amber">The provider network feedback loop</div>
+        <div class="card-h">Supply and demand intelligence in both directions</div>
+        <div class="card-body">Headway's BD motion for care partnerships only works if provider density in a given market can support the referral volume a health system generates. Feeding that supply-demand intelligence back to provider growth and operations — which markets need more providers before a new partnership can be activated — is a cross-functional contribution that directly affects the company's ability to execute on new deals.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>Headway · Care Partnership Market Analysis · Sources: Headway 2024 annual report, Series D announcement Jul 2024, integrated care launch May 2025, HCSC investment Oct 2023, Sacra research · April 2026</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<script>
+function showTab(id) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+const states = {
+  "New York":       { h:1, hs:95, p:3, ps:90, label:"Tier 1 — Top priority", bb:"#e9f5ee", bt:"#1a3d2e", note:"NYU Langone is an early Headway adopter. Highest therapist density + largest commercial market. NY Medicaid expanding.", sys:["NYU Langone Health","NewYork-Presbyterian","Northwell Health","Mount Sinai Health","Rochester Regional"], pay:["Cigna/Evernorth","BCBS NY/Excellus","UHC MA","Empire BCBS","MetroPlus (Medicaid)"] },
+  "California":     { h:1, hs:93, p:3, ps:88, label:"Tier 1 — Top priority", bb:"#e9f5ee", bt:"#1a3d2e", note:"HCSC (Headway investor) + Kaiser make CA a natural deep-partnership state. Medi-Cal is the largest Medicaid program nationally.", sys:["Kaiser Permanente","Sutter Health","Dignity Health","Providence CA","UCLA Health"], pay:["Kaiser Commercial + MA","Medi-Cal managed care","Anthem CA","Health Net CA","Blue Shield CA"] },
+  "Texas":          { h:1, hs:90, p:2, ps:72, label:"Tier 1 — Top priority", bb:"#e9f5ee", bt:"#1a3d2e", note:"Non-Medicaid expansion — payer gap exists. Massive commercial + MA market. Baylor Scott & White and UT Southwestern are anchor targets.", sys:["Baylor Scott & White","UT Southwestern","Memorial Hermann","Texas Children's","Christus Health"], pay:["Cigna TX","Aetna TX","BCBS TX (HCSC partner)","UHC MA TX","Molina TX"] },
+  "Illinois":       { h:1, hs:88, p:2, ps:70, label:"Tier 1 — Top priority", bb:"#e9f5ee", bt:"#1a3d2e", note:"HCSC headquartered here — BCBS IL is a natural preferred network partner. Northwestern is a top EHR referral target.", sys:["Northwestern Medicine","Rush University Medical","Advocate Health IL","AMITA/Ascension","UChicago Medicine"], pay:["BCBS IL (HCSC — Headway investor)","Cigna IL","Aetna IL","Molina IL","IlliniCare (Medicaid)"] },
+  "Florida":        { h:1, hs:87, p:2, ps:68, label:"Tier 1 — Top priority", bb:"#e9f5ee", bt:"#1a3d2e", note:"Massive Medicare Advantage market (retirees). No Medicaid expansion — focus on MA plan expansion and large HS EHR referral programs.", sys:["AdventHealth","HCA Florida","BayCare Health","Tampa General","Baptist Health South FL"], pay:["Humana MA FL","UHC MA FL","Aetna MA FL","Florida Blue MA","Sunshine Health (Medicaid)"] },
+  "Pennsylvania":   { h:2, hs:82, p:2, ps:74, label:"Tier 2 — Strong opportunity", bb:"#e9f5ee", bt:"#40916c", note:"Penn Medicine and UPMC are among the most sophisticated health systems in the US for behavioral health integration.", sys:["Penn Medicine","UPMC","Geisinger Health","Jefferson Health","Main Line Health"], pay:["Independence BCBS","UPMC Health Plan","Highmark","Aetna PA","AmeriHealth Caritas"] },
+  "Massachusetts":  { h:2, hs:80, p:2, ps:72, label:"Tier 2 — Strong opportunity", bb:"#e9f5ee", bt:"#40916c", note:"Mass General Brigham is a national leader in behavioral health integration. High therapist density in Boston metro.", sys:["Mass General Brigham","Beth Israel Lahey","UMass Memorial","Tufts Medicine","Boston Medical Center"], pay:["BCBS MA","Harvard Pilgrim","Tufts Health Plan","MassHealth (Medicaid)","Aetna MA"] },
+  "Washington":     { h:2, hs:78, p:2, ps:70, label:"Tier 2 — Strong opportunity", bb:"#e9f5ee", bt:"#40916c", note:"Providence and MultiCare active in integrated care. WA Apple Health (Medicaid) has strong BH integration policy.", sys:["Providence Health WA","MultiCare Health","Virginia Mason Franciscan","UW Medicine","Swedish Health"], pay:["Premera BCBS","Regence BCBS","Kaiser NW","Molina WA","Apple Health MCOs"] },
+  "Ohio":           { h:2, hs:76, p:2, ps:68, label:"Tier 2 — Strong opportunity", bb:"#e9f5ee", bt:"#40916c", note:"Cleveland Clinic and OhioHealth are large integrated systems with active behavioral health programs.", sys:["Cleveland Clinic","OhioHealth","Summa Health","ProMedica","Mercy Health OH"], pay:["Medical Mutual OH","Anthem OH","UHC OH","Buckeye Health (Medicaid)","Molina OH"] },
+  "Georgia":        { h:2, hs:74, p:2, ps:65, label:"Tier 2 — Strong opportunity", bb:"#e9f5ee", bt:"#40916c", note:"GA has not expanded Medicaid, limiting that payer channel. Wellstar and Emory drive high PCP referral volume in metro Atlanta.", sys:["Wellstar Health","Emory Healthcare","Piedmont Healthcare","Northside Hospital","Augusta University Health"], pay:["Anthem GA","Cigna GA","Aetna GA","UHC GA","Peach State (Medicaid limited)"] },
+  "North Carolina": { h:2, hs:75, p:2, ps:72, label:"Tier 2 — Strong opportunity", bb:"#e9f5ee", bt:"#40916c", note:"Duke Health and UNC nationally recognized in behavioral health. NC Medicaid expanded 2023 — growing payer opportunity.", sys:["Duke Health","UNC Health","Novant Health","Advocate Health / Atrium","WakeMed"], pay:["BCBS NC","Cigna NC","Aetna NC","WellCare NC (Medicaid)","AmeriHealth Caritas NC"] },
+  "Michigan":       { h:2, hs:73, p:2, ps:67, label:"Tier 2 — Strong opportunity", bb:"#e9f5ee", bt:"#40916c", note:"Henry Ford and Corewell (Beaumont) are large integrated systems. MI Healthy Michigan Medicaid well-established.", sys:["Henry Ford Health","Corewell Health","Spectrum Health","Michigan Medicine","Ascension Michigan"], pay:["BCBS MI","Priority Health","HAP","Molina MI","Meridian Health (Medicaid)"] },
+  "Virginia":       { h:2, hs:71, p:2, ps:65, label:"Tier 2 — Strong opportunity", bb:"#e9f5ee", bt:"#40916c", note:"Inova and Sentara are strong integrated systems. VA Medicaid expanded and is growing.", sys:["Inova Health","Sentara Healthcare","VCU Health","Carilion Clinic","Valley Health"], pay:["Anthem VA","Optima Health","Cigna VA","Aetna VA","Molina VA (Medicaid)"] },
+  "New Jersey":     { h:2, hs:70, p:2, ps:65, label:"Tier 2 — Strong opportunity", bb:"#e9f5ee", bt:"#40916c", note:"Large suburban population with high BH need. RWJBarnabas and Hackensack Meridian are enterprise targets. NJ Medicaid is complex.", sys:["RWJBarnabas Health","Hackensack Meridian Health","Atlantic Health System","Cooper University Health","Bergen New Bridge Medical"], pay:["Horizon BCBS NJ","Aetna NJ","Cigna NJ","AmeriHealth NJ","NJ FamilyCare (complex)"] },
+  "Minnesota":      { h:2, hs:72, p:3, ps:82, label:"Tier 2 — Strong + best payer market", bb:"#e9f5ee", bt:"#40916c", note:"Mayo Clinic and Allina nationally recognized for integrated care. MN has strong Medicaid BH coverage and high payer sophistication.", sys:["Mayo Clinic","Allina Health","M Health Fairview","HealthPartners","Essentia Health"], pay:["BCBS MN","HealthPartners (commercial + MA)","UCare","Medica","Medicaid well covered"] },
+  "Arizona":        { h:2, hs:70, p:3, ps:80, label:"Tier 2 — Strong + leading payer coverage", bb:"#e9f5ee", bt:"#40916c", note:"Highest CoCM adoption nationally. Strong payer market. Banner Health dominant — natural EHR referral anchor.", sys:["Banner Health","Honor Health","Valleywise Health","Dignity Health AZ","Cardon Children's"], pay:["Banner Aetna","UHC AZ (commercial + MA)","Humana AZ","AHCCCS (AZ Medicaid)","BCBS AZ"] },
+  "Colorado":       { h:2, hs:68, p:2, ps:62, label:"Tier 2 — Payer window just opened Jul 2025", bb:"#fef3e0", bt:"#8a5a1a", note:"CO added Medicaid coverage July 2025 — first-mover window open now. UCHealth is a growing integrated system target.", sys:["UCHealth","SCL/Intermountain CO","CommonSpirit CO","Denver Health","Centura Health"], pay:["Cigna CO","Aetna CO","Kaiser CO","Health First CO (Medicaid — Jul 2025)","Rocky Mtn Health Plans MA"] },
+  "Tennessee":      { h:2, hs:66, p:2, ps:60, label:"Tier 2 — Payer window just opened Jul 2025", bb:"#fef3e0", bt:"#8a5a1a", note:"TennCare added Medicaid CoCM codes July 2025. Vanderbilt is a major health system with behavioral health focus.", sys:["Vanderbilt Health","HCA Healthcare Nashville","Ballad Health","Erlanger Health","UT Medical Center"], pay:["BCBS TN","Cigna TN","UHC TN","BlueCare TN (Medicaid — Jul 2025)","Amerigroup TN"] },
+  "South Carolina": { h:2, hs:62, p:2, ps:58, label:"Tier 2 — Payer window opened Oct 2024", bb:"#fef3e0", bt:"#8a5a1a", note:"SC added Medicaid CoCM coverage Oct 2024. MUSC is a key partner target.", sys:["MUSC Health","Prisma Health","Novant Health SC","Self Regional Healthcare","Conway Medical"], pay:["BCBS SC","Cigna SC","Healthy Connections (SC Medicaid)","Absolute Total Care","Molina SC"] },
+  "Wisconsin":      { h:2, hs:68, p:3, ps:78, label:"Tier 2 — Strong payer market", bb:"#e9f5ee", bt:"#40916c", note:"High CoCM adoption state. Advocate Aurora spans WI and IL — a strong partnership target.", sys:["Advocate Aurora Health","UW Health","Froedtert Health","Marshfield Clinic","Gundersen Health"], pay:["BCBS WI","Quartz","Security Health Plan","Molina WI","WI Medicaid well covered"] },
+  "Utah":           { h:2, hs:67, p:3, ps:80, label:"Tier 2 — Strong + high adoption", bb:"#e9f5ee", bt:"#40916c", note:"High CoCM adoption. Intermountain Health is a national model for value-based integrated care.", sys:["Intermountain Health","University of Utah Health","CommonSpirit Utah","Steward UT"], pay:["SelectHealth (Intermountain)","BCBS UT","Regence UT","PEHP","Healthy U (Medicaid)"] },
+  "Oregon":         { h:2, hs:64, p:2, ps:66, label:"Tier 2 — Strong opportunity", bb:"#e9f5ee", bt:"#40916c", note:"OR has strong Medicaid BH integration via CCOs. PeaceHealth and Providence are natural targets.", sys:["Providence Health OR","Legacy Health","PeaceHealth","OHSU Health","Samaritan Health"], pay:["BCBS OR (Regence)","Moda Health","PacificSource","OHP (OR Medicaid via CCOs)","Kaiser NW"] },
+  "Maryland":       { h:2, hs:65, p:2, ps:63, label:"Tier 2 — Strong opportunity", bb:"#e9f5ee", bt:"#40916c", note:"Johns Hopkins and MedStar are world-class. MD's all-payer system creates billing complexity but consistent reimbursement.", sys:["Johns Hopkins Medicine","University of Maryland Medical","MedStar Health","Luminis Health","LifeBridge Health"], pay:["CareFirst BCBS","UHC MD","Aetna MD","Maryland Physicians Care (Medicaid)","Amerigroup MD"] },
+  "Indiana":        { h:3, hs:52, p:1, ps:40, label:"Tier 3 — Payer gap state", bb:"#fef3e0", bt:"#8a5a1a", note:"No Medicaid CoCM coverage. IU Health is one of the largest health systems in the US — viable commercial-only entry point.", sys:["Indiana University Health","Ascension Indiana","Parkview Health","Franciscan Health","Community Health Network"], pay:["Anthem IN","UHC IN","MDwise (Medicaid — limited)","Aetna IN","CareSource IN"] },
+  "Missouri":       { h:3, hs:55, p:2, ps:60, label:"Tier 3 — Emerging opportunity", bb:"#e9f5ee", bt:"#95b5a3", note:"BJC HealthCare is a large integrated system in St. Louis. SSM Health spans multiple states.", sys:["BJC HealthCare","Mercy Health MO","SSM Health","CoxHealth","Ascension MO"], pay:["BCBS MO","Cigna MO","Centene MO","Show-Me Health (Medicaid)","UHC MO"] },
+  "Connecticut":    { h:3, hs:58, p:2, ps:62, label:"Tier 3 — Medicaid growing (Sep 2023)", bb:"#e9f5ee", bt:"#95b5a3", note:"CT added Medicaid CoCM Sept 2023 — adoption accelerating. Yale New Haven is a strong academic system partner.", sys:["Yale New Haven Health","Hartford HealthCare","Trinity Health CT","Nuvance Health"], pay:["Anthem CT","Cigna CT","ConnectiCare","Husky Health (CT Medicaid)","Aetna CT"] },
+  "Kentucky":       { h:3, hs:50, p:2, ps:55, label:"Tier 3 — High need, emerging", bb:"#e9f5ee", bt:"#95b5a3", note:"UK HealthCare and Baptist Health are key system targets. KY Medicaid has growing BH coverage.", sys:["UK HealthCare","Baptist Health KY","Norton Healthcare","CHI Saint Joseph","Appalachian Regional"], pay:["Anthem KY","Humana KY","WellCare KY (Medicaid)","Passport Health Plan","Aetna KY"] },
+  "West Virginia":  { h:3, hs:45, p:1, ps:38, label:"Tier 3 — High need, rural mission market", bb:"#e9f5ee", bt:"#95b5a3", note:"Highest mental health need nationally. Medicaid is dominant payer — Headway Medicaid expansion here is mission-critical.", sys:["WVU Medicine","Charleston Area Medical Center","Cabell Huntington Hospital","Thomas Health"], pay:["PEIA","UniCare (WV Medicaid)","Aetna WV","BCBS WV","Mtn. Health Trust"] },
+  "Mississippi":    { h:3, hs:42, p:1, ps:35, label:"Tier 3 — High need, thin payer", bb:"#e9f5ee", bt:"#95b5a3", note:"Extremely high BH need. Limited provider density — Headway could dramatically expand access. Medicaid-heavy population.", sys:["UMMC","Singing River Health","Forrest Health","Merit Health","North Mississippi Health"], pay:["Mississippi CAN (Medicaid)","UHC Community MS","Aetna MS","Cigna MS"] },
+  "New Mexico":     { h:3, hs:48, p:2, ps:58, label:"Tier 3 — High need, growing payer", bb:"#e9f5ee", bt:"#95b5a3", note:"Large rural and indigenous population with significant BH need. Presbyterian Healthcare is dominant.", sys:["Presbyterian Healthcare Services","UNM Health","Christus St. Vincent","Lovelace Health"], pay:["Presbyterian Health Plan","BCBS NM","Molina NM","Centennial Care (NM Medicaid)"] },
+  "Montana":        { h:3, hs:42, p:2, ps:52, label:"Tier 3 — Rural high need", bb:"#e9f5ee", bt:"#95b5a3", note:"Rural BH desert. Billings Clinic and St. Patrick are key health systems.", sys:["Billings Clinic","St. Patrick Hospital","RiverStone Health","Benefis Health"], pay:["BCBS MT","PacificSource MT","Allegiance","Healthy Montana Kids (Medicaid)"] },
+  "Iowa":           { h:3, hs:52, p:2, ps:60, label:"Tier 3 — Emerging", bb:"#e9f5ee", bt:"#95b5a3", note:"UnityPoint and MercyOne are regional health systems with growing BH programs.", sys:["UnityPoint Health","MercyOne Iowa","University of Iowa Health","Genesis Health"], pay:["Wellmark BCBS","UHC IA","Aetna IA","Iowa Total Care (Medicaid)"] },
+  "Louisiana":      { h:3, hs:44, p:1, ps:32, label:"Tier 3 — Payer gap, high need", bb:"#fef3e0", bt:"#8a5a1a", note:"No Medicaid CoCM coverage. Ochsner Health is the dominant system for commercial-only entry.", sys:["Ochsner Health","LCMC Health","Willis-Knighton","Our Lady of the Lake"], pay:["BCBS LA","Humana LA","Aetna LA","Healthy Louisiana (Medicaid — limited)"] },
+  "Alabama":        { h:3, hs:46, p:1, ps:35, label:"Tier 3 — Non-expansion state", bb:"#fef3e0", bt:"#8a5a1a", note:"Non-Medicaid expansion. UAB Health is viable commercial-only partnership.", sys:["UAB Health","Ascension St. Vincent's","Huntsville Hospital","DCH Health System"], pay:["BCBS AL","Humana AL","UHC AL","Aetna AL","Medicaid AL (limited)"] },
+};
+
+const fills = {
+  both:  {1:"#1a3d2e",2:"#40916c",3:"#95b5a3",none:"#d4cfc8"},
+  both_h:{1:"#0d2016",2:"#2d6a4f",3:"#74c69d",none:"#b4b0a9"},
+  hs:    {1:"#1a3d2e",2:"#40916c",3:"#95b5a3",none:"#d4cfc8"},
+  hs_h:  {1:"#0d2016",2:"#2d6a4f",3:"#74c69d",none:"#b4b0a9"},
+  payer: {3:"#1a3d2e",2:"#40916c",1:"#95b5a3",0:"#e9a94b",none:"#d4cfc8"},
+  payer_h:{3:"#0d2016",2:"#2d6a4f",1:"#74c69d",0:"#c8891e",none:"#b4b0a9"},
+};
+
+let mode = "both";
+
+function getC(d, h) {
+  const n = d.properties && d.properties.name;
+  const info = states[n];
+  if (!info) return h ? "#b4b0a9" : "#d4cfc8";
+  const sfx = h ? "_h" : "";
+  if (mode === "hs") return info.h >= 1 ? fills["hs"+sfx][info.h] : fills["hs"+sfx].none;
+  if (mode === "payer") { const t = info.p; return t >= 1 ? (fills["payer"+sfx][t] || fills["payer"+sfx].none) : fills["payer"+sfx][0]; }
+  return info.h >= 1 ? fills["both"+sfx][info.h] : fills["both"+sfx].none;
+}
+
+function setMode(m) {
+  mode = m;
+  ["btn-both","btn-hs","btn-payer"].forEach(id => document.getElementById(id).className = "tb");
+  const ac = {both:"a-both",hs:"a-hs",payer:"a-payer"};
+  const btns = {both:"btn-both",hs:"btn-hs",payer:"btn-payer"};
+  document.getElementById(btns[m]).className = "tb " + ac[m];
+  const titles = {both:"Health System Partnerships + Payer Network Coverage", hs:"Health System Referral Partnership Priority", payer:"Payer Network Coverage + Expansion Gaps"};
+  document.getElementById("map-h").textContent = titles[m];
+  ["leg-both","leg-hs","leg-payer"].forEach(id => document.getElementById(id).style.display = "none");
+  document.getElementById("leg-" + m).style.display = "flex";
+  d3.selectAll("path.s").attr("fill", d => getC(d, false));
+}
+
+function showSidebar(n, info) {
+  document.getElementById("s-ph").style.display = "none";
+  const ne = document.getElementById("s-name"); ne.textContent = n; ne.style.display = "block";
+  const bg = document.getElementById("s-badge"); bg.textContent = info.label; bg.style.display = "block"; bg.style.background = info.bb; bg.style.color = info.bt;
+  document.getElementById("s-scores").style.display = "grid";
+  document.getElementById("hs-n").textContent = info.hs + " / 100";
+  document.getElementById("hs-b").style.width = info.hs + "%";
+  document.getElementById("py-n").textContent = info.ps + " / 100";
+  document.getElementById("py-b").style.width = info.ps + "%";
+  const no = document.getElementById("s-note");
+  if (info.note) { no.textContent = info.note; no.style.display = "block"; } else { no.style.display = "none"; }
+  document.getElementById("s-sys").style.display = "block";
+  document.getElementById("s-sys").innerHTML = "<div style='font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:#9a958e;margin-bottom:7px;padding-bottom:5px;border-bottom:0.5px solid rgba(0,0,0,0.08);margin-top:12px;font-weight:600;'>Target health systems</div>" + info.sys.map(s=>`<div class="ri"><div class="rdg"></div>${s}</div>`).join("");
+  document.getElementById("s-pay").style.display = "block";
+  document.getElementById("s-pay").innerHTML = "<div style='font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:#9a958e;margin-bottom:7px;padding-bottom:5px;border-bottom:0.5px solid rgba(0,0,0,0.08);margin-top:12px;font-weight:600;'>Priority payer contracts</div>" + info.pay.map(p=>`<div class="ri"><div class="rda"></div>${p}</div>`).join("");
+}
+
+const tt = document.getElementById("tt");
+const gp = d3.geoPath(d3.geoAlbersUsa().scale(1100).translate([480,290]));
+const svg = d3.select("#map-wrap").append("svg").attr("viewBox","0 0 960 580").attr("width","100%").style("display","block");
+
+d3.json("https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json").then(us => {
+  svg.selectAll("path.s").data(topojson.feature(us, us.objects.states).features).join("path")
+    .attr("class","s").attr("d",gp).attr("stroke","#fdfbf8").attr("stroke-width",0.8)
+    .attr("fill", d => getC(d, false))
+    .style("cursor", d => states[d.properties&&d.properties.name] ? "pointer" : "default")
+    .on("mousemove", function(event, d) {
+      const n = d.properties && d.properties.name, info = states[n];
+      d3.select(this).attr("fill", getC(d, true));
+      tt.style.display = "block";
+      document.getElementById("tt-n").textContent = n || "";
+      document.getElementById("tt-t").textContent = info ? info.label : "Limited data";
+      tt.style.left = (event.clientX+14)+"px"; tt.style.top = (event.clientY-38)+"px";
+      if (info) showSidebar(n, info);
+    })
+    .on("mouseleave", function(event, d) {
+      d3.select(this).attr("fill", getC(d, false));
+      tt.style.display = "none";
+    });
+}).catch(() => { svg.append("text").attr("x",480).attr("y",290).attr("text-anchor","middle").attr("fill","#9a958e").attr("font-size","14").text("Map unavailable — check internet connection."); });
+</script>
+</body>
+</html>
